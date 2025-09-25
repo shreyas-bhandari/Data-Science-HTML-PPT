@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Future Without Data Science</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+        .slide {
+            opacity: 0;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+            transform: scale(0.95);
+            pointer-events: none;
+        }
+        .slide.active {
+            opacity: 1;
+            transform: scale(1);
+            z-index: 10;
+            pointer-events: auto;
+        }
+        .slide-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            width: 100%;
+            height: 100%;
+            padding: 5%;
+        }
+        .table-cell {
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 1rem;
+        }
+        .glitch {
+            animation: glitch 1s linear infinite;
+        }
+        @keyframes glitch {
+          2%,64% { transform: translate(2px,0) skew(0deg); }
+          4%,60% { transform: translate(-2px,0) skew(0deg); }
+          62% { transform: translate(0,0) skew(5deg); }
+        }
+        .glitch:before, .glitch:after {
+          content: attr(data-text);
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: #111827;
+        }
+        .glitch:before {
+          left: 2px;
+          text-shadow: -2px 0 red;
+          clip: rect(44px, 450px, 56px, 0);
+          animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+        .glitch:after {
+          left: -2px;
+          text-shadow: -2px 0 blue;
+          clip: rect(85px, 450px, 140px, 0);
+          animation: glitch-anim-2 5s infinite linear alternate-reverse;
+        }
+        @keyframes glitch-anim {
+          0% { clip: rect(42px, 9999px, 44px, 0); }
+        }
+        @keyframes glitch-anim-2 {
+          0% { clip: rect(59px, 9999px, 92px, 0); }
+        }
+        
+        /* New animations */
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .pulse-glow {
+            animation: pulseGlow 2s infinite alternate;
+        }
+        @keyframes pulseGlow {
+            from {
+                box-shadow: 0 0 5px rgba(255,255,255,0.5);
+            }
+            to {
+                box-shadow: 0 0 20px rgba(255,255,255,0.8);
+            }
+        }
+        
+        .slide-in-left {
+            animation: slideInLeft 0.8s ease-out forwards;
+        }
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .slide-in-right {
+            animation: slideInRight 0.8s ease-out forwards;
+        }
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .bounce-in {
+            animation: bounceIn 0.8s ease-out forwards;
+        }
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0% { transform: translate(0, 0px); }
+            50% { transform: translate(0, -15px); }
+            100% { transform: translate(0, 0px); }
+        }
+        
+        .rotate-in {
+            animation: rotateIn 1s ease-out forwards;
+        }
+        @keyframes rotateIn {
+            from {
+                opacity: 0;
+                transform: rotate(-180deg) scale(0.3);
+            }
+            to {
+                opacity: 1;
+                transform: rotate(0) scale(1);
+            }
+        }
+        
+        .typewriter {
+            overflow: hidden;
+            border-right: .15em solid orange;
+            white-space: nowrap;
+            margin: 0 auto;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: orange; }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white">
+
+    <main id="presentation-container" class="relative w-full h-screen">
+        <!-- Slide 1: Title Slide -->
+        <section class="slide active">
+            <div class="slide-content bg-cover bg-center" style="background-image: url('https://placehold.co/1920x1080/111827/4F46E5?text=Glitching+City&font=inter');">
+                <div class="bg-black bg-opacity-60 p-10 rounded-lg backdrop-blur-sm">
+                    <h1 class="text-6xl md:text-8xl font-black uppercase glitch" data-text="The Future Without Data Science ❌">The Future Without Data Science ❌</h1>
+                    <p class="mt-4 text-xl md:text-3xl text-gray-300">What happens when the world loses its invisible superpower?</p>
+                    <div class="mt-12 text-lg text-gray-400">
+                        <p>By, <br>Shreyas G S, <br>Shankar S S,<br>Sujal Talekar,<br>Shreyas Bhandari</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 2: The Opening Hook -->
+        <section class="slide">
+            <div class="slide-content bg-gradient-to-br from-gray-900 to-blue-900 relative overflow-hidden">
+                <!-- Animated background elements -->
+                <div class="absolute top-0 left-0 w-full h-full opacity-10">
+                    <div class="absolute top-10 left-10 w-20 h-20 bg-red-500 rounded-full floating" style="animation-delay: 0s;"></div>
+                    <div class="absolute top-40 right-20 w-16 h-16 bg-blue-500 rounded-full floating" style="animation-delay: 0.5s;"></div>
+                    <div class="absolute bottom-20 left-1/4 w-24 h-24 bg-green-500 rounded-full floating" style="animation-delay: 1s;"></div>
+                    <div class="absolute bottom-40 right-1/3 w-12 h-12 bg-yellow-500 rounded-full floating" style="animation-delay: 1.5s;"></div>
+                </div>
+                
+                <h2 class="text-5xl md:text-7xl font-bold mb-12 text-center fade-in-up">Imagine waking up tomorrow<br/><span class="mt-4 block typewriter">and Data Science no longer exists.</span></h2>
+                
+                <div class="flex flex-col md:flex-row gap-8 w-full max-w-4xl">
+                    <div class="flex-1 bg-gray-800 p-8 rounded-lg border-2 border-gray-700 flex flex-col items-center justify-center slide-in-left pulse-glow">
+                        <svg class="w-16 h-16 text-red-500 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <p class="text-2xl font-bold">Google Maps</p>
+                        <div class="w-16 h-16 border-4 border-dashed rounded-full animate-spin border-blue-500 mt-4"></div>
+                        <p class="mt-2 text-gray-400">Calculating route...</p>
+                        <p class="mt-4 text-sm text-gray-500">Without data science, navigation systems can't process real-time traffic data or optimize routes.</p>
+                    </div>
+                    
+                    <div class="flex-1 bg-gray-800 p-8 rounded-lg border-2 border-gray-700 flex flex-col items-center justify-center slide-in-right pulse-glow">
+                        <h3 class="text-8xl font-black text-red-500">404</h3>
+                        <p class="text-2xl font-bold mt-2">Recommendations Not Found</p>
+                        <p class="mt-2 text-gray-400">Netflix</p>
+                        <p class="mt-4 text-sm text-gray-500">Recommendation algorithms that suggest content based on your preferences would cease to function.</p>
+                    </div>
+                </div>
+                
+                <div class="mt-8 max-w-4xl">
+                    <div class="bg-gray-800 bg-opacity-70 p-6 rounded-lg border-l-4 border-yellow-500 fade-in-up" style="animation-delay: 1s;">
+                        <p class="text-lg">In this new reality, every system that relies on pattern recognition, predictive analytics, or data-driven decision making would instantly collapse.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3: What is Data Science? -->
+        <section class="slide">
+            <div class="slide-content bg-gradient-to-br from-purple-900 to-indigo-900">
+                <h2 class="text-5xl font-bold mb-4 fade-in-up">What is Data Science?</h2>
+                <p class="text-2xl text-gray-300 mb-12 fade-in-up" style="animation-delay: 0.3s;">It's the power to turn raw, messy data into knowledge and intelligent decisions.</p>
+                
+                <div class="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8 w-full max-w-5xl mb-12">
+                    <div class="flex flex-col items-center p-6 rounded-lg bg-gray-900 bg-opacity-50 bounce-in">
+                        <svg class="w-16 h-16 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
+                        <span class="text-2xl font-bold mt-2">Data</span>
+                    </div>
+                    <div class="text-4xl font-bold text-gray-500 rotate-in" style="animation-delay: 0.2s;">→</div>
+                    <div class="flex flex-col items-center p-6 rounded-lg bg-gray-900 bg-opacity-50 bounce-in" style="animation-delay: 0.4s;">
+                        <svg class="w-16 h-16 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        <span class="text-2xl font-bold mt-2">Information</span>
+                    </div>
+                    <div class="text-4xl font-bold text-gray-500 rotate-in" style="animation-delay: 0.6s;">→</div>
+                    <div class="flex flex-col items-center p-6 rounded-lg bg-gray-900 bg-opacity-50 bounce-in" style="animation-delay: 0.8s;">
+                       <svg class="w-16 h-16 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                        <span class="text-2xl font-bold mt-2">Insight</span>
+                    </div>
+                    <div class="text-4xl font-bold text-gray-500 rotate-in" style="animation-delay: 1s;">→</div>
+                    <div class="flex flex-col items-center p-6 rounded-lg bg-gray-900 bg-opacity-50 bounce-in" style="animation-delay: 1.2s;">
+                        <svg class="w-16 h-16 text-purple-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.63 2.18a14.98 14.98 0 00-2.18 6.16m5.84 2.58v-4.8m3.52 2.58l-3.52-2.58m0 0l-3.52 2.58m3.52-2.58l3.52 2.58M12 21a9 9 0 110-18 9 9 0 010 18z" /></svg>
+                        <span class="text-2xl font-bold mt-2">Action</span>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl w-full fade-in-up" style="animation-delay: 1.5s;">
+                    <div class="bg-white bg-opacity-10 p-4 rounded-lg">
+                        <h3 class="text-xl font-bold mb-2">Statistics & Mathematics</h3>
+                        <p class="text-sm">The foundation for understanding patterns and relationships in data.</p>
+                    </div>
+                    <div class="bg-white bg-opacity-10 p-4 rounded-lg">
+                        <h3 class="text-xl font-bold mb-2">Computer Science</h3>
+                        <p class="text-sm">Tools and algorithms to process and analyze large datasets efficiently.</p>
+                    </div>
+                    <div class="bg-white bg-opacity-10 p-4 rounded-lg">
+                        <h3 class="text-xl font-bold mb-2">Domain Knowledge</h3>
+                        <p class="text-sm">Understanding the context to ask the right questions and interpret results.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: Daily Life Without Data Science -->
+        <section class="slide">
+            <div class="slide-content bg-gradient-to-br from-red-900 to-orange-900 relative overflow-hidden">
+                <!-- Animated background elements -->
+                <div class="absolute top-0 left-0 w-full h-full opacity-10">
+                    <div class="absolute top-20 left-20 w-32 h-32 bg-red-600 rounded-full floating" style="animation-delay: 0s;"></div>
+                    <div class="absolute bottom-10 right-20 w-24 h-24 bg-orange-600 rounded-full floating" style="animation-delay: 0.7s;"></div>
+                </div>
+                
+                <h2 class="text-5xl font-bold mb-12 fade-in-up">Daily Life Without Data Science: The Morning Chaos</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl w-full">
+                    <div class="bg-red-900 bg-opacity-50 p-8 rounded-lg border-2 border-red-500 flex items-center slide-in-left">
+                        <span class="text-5xl mr-6">❌</span>
+                        <div>
+                            <h3 class="text-3xl font-bold">Endless Traffic Jams</h3>
+                            <p class="text-xl text-gray-300">Google Maps</p>
+                            <p class="text-sm mt-2">Without traffic prediction algorithms, every route becomes a gamble.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-red-900 bg-opacity-50 p-8 rounded-lg border-2 border-red-500 flex items-center slide-in-right">
+                        <span class="text-5xl mr-6">❌</span>
+                        <div>
+                            <h3 class="text-3xl font-bold">Hours of Aimless Scrolling</h3>
+                            <p class="text-xl text-gray-300">Netflix</p>
+                            <p class="text-sm mt-2">Content discovery becomes random instead of personalized to your tastes.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-red-900 bg-opacity-50 p-8 rounded-lg border-2 border-red-500 flex items-center slide-in-left" style="animation-delay: 0.3s;">
+                        <span class="text-5xl mr-6">❌</span>
+                        <div>
+                            <h3 class="text-3xl font-bold">Useless, Random Suggestions</h3>
+                            <p class="text-xl text-gray-300">Amazon</p>
+                            <p class="text-sm mt-2">Product recommendations lose relevance, making shopping frustrating.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-red-900 bg-opacity-50 p-8 rounded-lg border-2 border-red-500 flex items-center slide-in-right" style="animation-delay: 0.3s;">
+                        <span class="text-5xl mr-6">❌</span>
+                        <div>
+                            <h3 class="text-3xl font-bold">A Jumbled, Irrelevant Timeline</h3>
+                            <p class="text-xl text-gray-300">Social Media</p>
+                            <p class="text-sm mt-2">Algorithms no longer prioritize content you care about.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-8 max-w-4xl fade-in-up" style="animation-delay: 0.8s;">
+                    <div class="bg-black bg-opacity-40 p-4 rounded-lg">
+                        <p class="text-lg">The convenience we take for granted in our daily routines would disappear overnight, replaced by inefficiency and frustration.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: Industry Without Data Science -->
+        <section class="slide">
+            <div class="slide-content bg-gradient-to-br from-gray-800 to-gray-900 relative overflow-hidden">
+                <!-- Animated background elements -->
+                <div class="absolute top-0 left-0 w-full h-full opacity-10">
+                    <div class="absolute top-1/4 left-1/4 w-40 h-40 bg-gray-700 rounded-full floating" style="animation-delay: 0s;"></div>
+                    <div class="absolute bottom-1/3 right-1/4 w-32 h-32 bg-gray-600 rounded-full floating" style="animation-delay: 0.5s;"></div>
+                </div>
+                
+                <h2 class="text-5xl font-bold mb-12 fade-in-up">Industry Without Data Science: The Bigger Chaos</h2>
+                
+                <div class="w-full max-w-5xl flex flex-col items-center">
+                    <div class="p-6 rounded-lg bg-gray-900 border-2 border-red-500 bounce-in">
+                        <h3 class="text-3xl font-bold">BROKEN GLOBAL SYSTEMS</h3>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-8 w-full">
+                        <div class="text-center p-4 bg-gray-900 rounded-lg slide-in-left">
+                            <h4 class="text-2xl font-bold text-red-500">Healthcare ❌</h4>
+                            <p>No early disease prediction</p>
+                            <p class="text-sm mt-2">Medical imaging analysis, drug discovery, and personalized treatment plans would halt.</p>
+                        </div>
+                        
+                        <div class="text-center p-4 bg-gray-900 rounded-lg slide-in-right">
+                            <h4 class="text-2xl font-bold text-red-500">Finance ❌</h4>
+                            <p>Rampant fraud & guesswork</p>
+                            <p class="text-sm mt-2">Algorithmic trading, risk assessment, and fraud detection systems would fail.</p>
+                        </div>
+                        
+                        <div class="text-center p-4 bg-gray-900 rounded-lg slide-in-left" style="animation-delay: 0.3s;">
+                            <h4 class="text-2xl font-bold text-red-500">Transportation ❌</h4>
+                            <p>Supply chains break down</p>
+                            <p class="text-sm mt-2">Logistics optimization, route planning, and demand forecasting would collapse.</p>
+                        </div>
+                        
+                        <div class="text-center p-4 bg-gray-900 rounded-lg slide-in-right" style="animation-delay: 0.3s;">
+                            <h4 class="text-2xl font-bold text-red-500">Sports ❌</h4>
+                            <p>Decisions on gut feeling alone</p>
+                            <p class="text-sm mt-2">Player performance analysis and game strategy optimization would disappear.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl fade-in-up" style="animation-delay: 0.8s;">
+                        <div class="bg-red-900 bg-opacity-30 p-4 rounded-lg">
+                            <h4 class="text-xl font-bold">Manufacturing</h4>
+                            <p class="text-sm">Predictive maintenance and quality control systems would fail, leading to increased downtime and defects.</p>
+                        </div>
+                        
+                        <div class="bg-red-900 bg-opacity-30 p-4 rounded-lg">
+                            <h4 class="text-xl font-bold">Energy Sector</h4>
+                            <p class="text-sm">Smart grid management and demand forecasting would be impossible, risking blackouts.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 6: Global Impact -->
+        <section class="slide">
+            <div class="slide-content bg-cover bg-center relative" style="background-image: url('https://placehold.co/1920x1080/000000/FFFFFF?text=Connection+Lost&font=inter');">
+                <div class="absolute inset-0 bg-gradient-to-r from-black to-transparent opacity-80"></div>
+                
+                <div class="bg-black bg-opacity-70 p-10 rounded-lg backdrop-blur-sm max-w-4xl relative z-10">
+                    <h2 class="text-5xl font-bold mb-8 fade-in-up">Global Impact: A World in Trouble</h2>
+                    
+                    <ul class="text-3xl space-y-4 text-left">
+                        <li class="flex items-center slide-in-left">
+                            <span class="text-4xl mr-4">🌍</span> 
+                            <div>
+                                Climate change predictions <strong class="ml-2 text-red-500">fail.</strong>
+                                <p class="text-sm mt-1">Without climate models analyzing vast datasets, we lose our ability to predict and mitigate environmental disasters.</p>
+                            </div>
+                        </li>
+                        
+                        <li class="flex items-center slide-in-right">
+                            <span class="text-4xl mr-4">🏛️</span> 
+                            <div>
+                                Governments are <strong class="ml-2 text-red-500">blind</strong> to population needs.
+                                <p class="text-sm mt-1">Public policy would lack evidence-based insights for healthcare, education, and infrastructure planning.</p>
+                            </div>
+                        </li>
+                        
+                        <li class="flex items-center slide-in-left" style="animation-delay: 0.3s;">
+                            <span class="text-4xl mr-4">📉</span> 
+                            <div>
+                                Business decisions become pure <strong class="ml-2 text-red-500">guesswork.</strong>
+                                <p class="text-sm mt-1">Market analysis, customer segmentation, and strategic planning would revert to intuition alone.</p>
+                            </div>
+                        </li>
+                        
+                        <li class="flex items-center slide-in-right" style="animation-delay: 0.3s;">
+                            <span class="text-4xl mr-4">🤖</span> 
+                            <div>
+                                AI & Smart Cities <strong class="ml-2 text-red-500">stop working.</strong>
+                                <p class="text-sm mt-1">Autonomous systems from self-driving cars to smart energy grids would cease functioning properly.</p>
+                            </div>
+                        </li>
+                    </ul>
+                    
+                    <div class="mt-8 p-4 bg-red-900 bg-opacity-30 rounded-lg fade-in-up" style="animation-delay: 0.8s;">
+                        <p class="text-lg">The interconnected global systems that rely on data-driven insights would unravel, creating cascading failures across economies and societies.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 7: Data Science Powers the Modern World -->
+        <section class="slide">
+            <div class="slide-content bg-gradient-to-br from-blue-900 to-purple-900 relative overflow-hidden">
+                <!-- Animated background elements -->
+                <div class="absolute top-0 left-0 w-full h-full opacity-10">
+                    <div class="absolute top-20 right-20 w-24 h-24 bg-blue-500 rounded-full floating" style="animation-delay: 0s;"></div>
+                    <div class="absolute bottom-20 left-20 w-20 h-20 bg-purple-500 rounded-full floating" style="animation-delay: 0.5s;"></div>
+                    <div class="absolute top-1/2 left-1/2 w-28 h-28 bg-cyan-500 rounded-full floating" style="animation-delay: 1s;"></div>
+                </div>
+                
+                <h2 class="text-5xl font-bold mb-12 fade-in-up">Data Science Powers the Modern World</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl">
+                    <div class="bg-white/10 p-6 rounded-lg flex items-center space-x-4 slide-in-left pulse-glow">
+                        <svg class="w-12 h-12 text-cyan-300 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 002.25-2.25V6.75a2.25 2.25 0 00-2.25-2.25H6.75A2.25 2.25 0 004.5 6.75v10.5a2.25 2.25 0 002.25 2.25zm.75-12h9v9h-9v-9z" /></svg>
+                        <div>
+                            <p class="text-2xl">Drives <strong class="text-cyan-300">Innovation</strong> & Smart Decisions</p>
+                            <p class="text-sm mt-2">From developing new products to optimizing business processes, data science fuels progress.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white/10 p-6 rounded-lg flex items-center space-x-4 slide-in-right pulse-glow">
+                        <svg class="w-12 h-12 text-cyan-300 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM13.5 10.5h-6" /></svg>
+                        <div>
+                            <p class="text-2xl">Unlocks <strong class="text-cyan-300">Hidden Potential</strong> in data</p>
+                            <p class="text-sm mt-2">Transforms raw information into actionable insights that drive growth and efficiency.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white/10 p-6 rounded-lg flex items-center space-x-4 slide-in-left pulse-glow" style="animation-delay: 0.3s;">
+                        <svg class="w-12 h-12 text-cyan-300 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A11.953 11.953 0 0112 15c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747" /></svg>
+                        <div>
+                            <p class="text-2xl">Helps Solve <strong class="text-cyan-300">Global Challenges</strong></p>
+                            <p class="text-sm mt-2">From climate change to pandemics, data science provides tools for understanding and addressing complex problems.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white/10 p-6 rounded-lg flex items-center space-x-4 slide-in-right pulse-glow" style="animation-delay: 0.3s;">
+                        <svg class="w-12 h-12 text-cyan-300 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.63 2.18a14.98 14.98 0 00-2.18 6.16m5.84 2.58v-4.8m3.52 2.58l-3.52-2.58m0 0l-3.52 2.58m3.52-2.58l3.52 2.58M12 21a9 9 0 110-18 9 9 0 010 18z" /></svg>
+                        <div>
+                            <p class="text-2xl">Is Building Our <strong class="text-cyan-300">Future</strong></p>
+                            <p class="text-sm mt-2">The foundation for artificial intelligence, automation, and next-generation technologies.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-8 max-w-4xl fade-in-up" style="animation-delay: 0.8s;">
+                    <div class="bg-black bg-opacity-40 p-4 rounded-lg text-center">
+                        <p class="text-xl">Data science isn't just about analyzing the past—it's about creating a better future through informed, intelligent decision-making.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 8: A Day With vs. Without Data Science -->
+        <section class="slide">
+            <div class="slide-content bg-gray-900">
+                <h2 class="text-4xl font-bold mb-8">A Day With vs. Without Data Science</h2>
+                <div class="w-full max-w-6xl mx-auto grid grid-cols-2 gap-0 relative">
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-px h-full bg-gray-600"></div>
+                    <!-- Without Column -->
+                    <div class="p-4">
+                        <h3 class="text-3xl font-bold text-red-500 mb-4 text-center">Without Data Science ❌</h3>
+                        <ul class="space-y-3 text-lg text-gray-300">
+                            <li class="bg-gray-800 p-3 rounded-md">Traffic jams, confused navigation</li>
+                            <li class="bg-gray-800 p-3 rounded-md">Random, boring entertainment</li>
+                            <li class="bg-gray-800 p-3 rounded-md">Bank fraud & financial losses</li>
+                            <li class="bg-gray-800 p-3 rounded-md">No early disease detection</li>
+                            <li class="bg-gray-800 p-3 rounded-md">Climate disasters are a surprise</li>
+                            <li class="bg-gray-800 p-3 rounded-md">Businesses guess what customers need</li>
+                        </ul>
+                    </div>
+                    <!-- With Column -->
+                    <div class="p-4">
+                        <h3 class="text-3xl font-bold text-green-500 mb-4 text-center">With Data Science ✅</h3>
+                        <ul class="space-y-3 text-lg text-white">
+                            <li class="bg-green-600/20 p-3 rounded-md">Smooth traffic via smart transport</li>
+                            <li class="bg-green-600/20 p-3 rounded-md">Personalized Netflix, YouTube, Spotify</li>
+                            <li class="bg-green-600/20 p-3 rounded-md">Secure banking & fraud detection</li>
+                            <li class="bg-green-600/20 p-3 rounded-md">Predictive healthcare & medicine</li>
+                            <li class="bg-green-600/20 p-3 rounded-md">Advanced climate modeling</li>
+                            <li class="bg-green-600/20 p-3 rounded-md">Data-driven business strategies</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="mt-8 text-center text-xl max-w-4xl">
+                    <p>Data Science is the <strong class="text-blue-400">invisible heartbeat</strong> of the modern world.</p>
+                    <p>Without it → Chaos. With it → <strong class="text-purple-400">Infinite Possibilities.</strong></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 9: Conclusion -->
+        <section class="slide">
+            <div class="slide-content bg-cover bg-center" style="background-image: url('https://placehold.co/1920x1080/1E293B/93C5FD?text=Humanity+%26+Data&font=inter');">
+                <div class="bg-black bg-opacity-60 p-12 rounded-lg max-w-4xl">
+                    <p class="text-4xl leading-relaxed">Data Science isn't just a tool.</p>
+                    <p class="text-4xl leading-relaxed mt-4">It's the <strong class="text-blue-300">lens</strong> through which we understand our world.</p>
+                    <p class="text-4xl leading-relaxed mt-4">And the <strong class="text-blue-300">compass</strong> we use to navigate the future.</p>
+                    <p class="text-5xl font-black mt-10 text-yellow-300">Let's keep it switched on.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Navigation -->
+    <div id="navigation-controls" class="fixed bottom-4 right-4 z-20 flex items-center gap-2">
+        <button id="prev-btn" class="bg-white/20 hover:bg-white/30 text-white font-bold p-3 rounded-full backdrop-blur-sm disabled:opacity-50 disabled:cursor-not-allowed">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+        </button>
+        <div id="slide-counter" class="bg-black/30 text-white text-lg font-semibold px-4 py-2 rounded-full">1 / 9</div>
+        <button id="next-btn" class="bg-white/20 hover:bg-white/30 text-white font-bold p-3 rounded-full backdrop-blur-sm disabled:opacity-50 disabled:cursor-not-allowed">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+        </button>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="fixed bottom-0 left-0 h-1 bg-gray-700 w-full z-20">
+        <div id="progress-bar" class="bg-blue-500 h-1 transition-all duration-300"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.slide');
+            const nextBtn = document.getElementById('next-btn');
+            const prevBtn = document.getElementById('prev-btn');
+            const slideCounter = document.getElementById('slide-counter');
+            const progressBar = document.getElementById('progress-bar');
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+
+            function showSlide(index) {
+                slides.forEach((slide, i) => {
+                    if (i === index) {
+                        slide.classList.add('active');
+                        
+                        // Reset animations for elements in the active slide
+                        const animatedElements = slide.querySelectorAll('.fade-in-up, .slide-in-left, .slide-in-right, .bounce-in, .rotate-in, .typewriter');
+                        animatedElements.forEach(el => {
+                            // Remove animation classes
+                            el.classList.remove('fade-in-up', 'slide-in-left', 'slide-in-right', 'bounce-in', 'rotate-in', 'typewriter');
+                            
+                            // Force reflow
+                            void el.offsetWidth;
+                            
+                            // Re-add animation classes with appropriate delays
+                            if (el.classList.contains('typewriter')) {
+                                setTimeout(() => {
+                                    el.classList.add('typewriter');
+                                }, 500);
+                            } else {
+                                el.classList.add(el.className.match(/(fade-in-up|slide-in-left|slide-in-right|bounce-in|rotate-in)/)[0]);
+                            }
+                        });
+                    } else {
+                        slide.classList.remove('active');
+                    }
+                });
+
+                // Update UI
+                slideCounter.textContent = `${index + 1} / ${totalSlides}`;
+                progressBar.style.width = `${((index + 1) / totalSlides) * 100}%`;
+                prevBtn.disabled = index === 0;
+                nextBtn.disabled = index === totalSlides - 1;
+            }
+
+            function nextSlide() {
+                if (currentSlide < totalSlides - 1) {
+                    currentSlide++;
+                    showSlide(currentSlide);
+                }
+            }
+
+            function prevSlide() {
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    showSlide(currentSlide);
+                }
+            }
+
+            // Event Listeners
+            nextBtn.addEventListener('click', nextSlide);
+            prevBtn.addEventListener('click', prevSlide);
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') {
+                    nextSlide();
+                } else if (e.key === 'ArrowLeft') {
+                    prevSlide();
+                }
+            });
+            
+            // Initialize first slide
+            showSlide(currentSlide);
+        });
+    </script>
+</body>
+</html>
